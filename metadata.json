@@ -1,0 +1,6 @@
+{
+  "name": "Muñeca Brava — Capítulo 25",
+  "description": "Plataforma interactiva para aprender español argentino con el capítulo 25 de Muñeca Brava, diseñada para estudiantes armeniohablantes (A2–C1).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

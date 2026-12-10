@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Armenian", system-ui, -apple-system, sans-serif;
+  --font-armenian: "Noto Sans Armenian", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-burgundy-50: #fdf2f4;
+  --color-burgundy-100: #fbe4e8;
+  --color-burgundy-200: #f7ccd5;
+  --color-burgundy-300: #efa3b3;
+  --color-burgundy-400: #e26d88;
+  --color-burgundy-500: #cf3f63;
+  --color-burgundy-600: #a82447;
+  --color-burgundy-700: #861937;
+  --color-burgundy-800: #6e142d;
+  --color-burgundy-900: #571125;
+  --color-burgundy-950: #330714;
+
+  --color-gold-50: #fcf9ef;
+  --color-gold-100: #f7efd7;
+  --color-gold-200: #eddcae;
+  --color-gold-300: #e0c37c;
+  --color-gold-400: #d1a74f;
+  --color-gold-500: #c08e33;
+  --color-gold-600: #a37126;
+  --color-gold-700: #825621;
+  --color-gold-800: #6b4621;
+  --color-gold-900: #593a1f;
+
+  --color-parchment-50: #fcfaf7;
+  --color-parchment-100: #f7f3ec;
+  --color-parchment-200: #ece4d8;
+  --color-parchment-300: #ddd0be;
+
+  --color-velvet-800: #24191c;
+  --color-velvet-900: #181013;
+  --color-velvet-950: #110b0d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    background-color: #fcfaf7;
+    color: #1f1417;
+  }
+
+  .dark body {
+    background-color: #110b0d;
+    color: #f6f0ea;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .hy {
+    font-family: var(--font-armenian);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Subtle custom scrollbars for subtitle panel */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(134, 25, 55, 0.25);
+  border-radius: 9999px;
+}
+
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(209, 167, 79, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
